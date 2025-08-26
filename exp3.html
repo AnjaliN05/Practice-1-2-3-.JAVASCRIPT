@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SVG Drawing Tool</title>
+</head>
+<body>
+  <h3>SVG Drawing Tool</h3>
+  <svg id="drawingArea" width="500" height="300" style="border:1px solid black; background:#f9f9f9;"></svg>
+
+  <script>
+    let svg = document.getElementById("drawingArea");
+    let isDrawing = false;
+    let path;
+
+    // Start drawing
+    svg.addEventListener("mousedown", function(e) {
+      isDrawing = true;
+      let x = e.offsetX;
+      let y = e.offsetY;
+      path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("stroke", "blue");
+      path.setAttribute("fill", "none");
+      path.setAttribute("d", `M ${x} ${y}`);
+      svg.appendChild(path);
+    });
+
+    // While moving mouse
+    svg.addEventListener("mousemove", function(e) {
+      if (!isDrawing) return;
+      let x = e.offsetX;
+      let y = e.offsetY;
+      let d = path.getAttribute("d");
+      path.setAttribute("d", d + ` L ${x} ${y}`);
+    });
+
+    // Stop drawing
+    svg.addEventListener("mouseup", function() {
+      isDrawing = false;
+    });
+  </script>
+</body>
+</html>
